@@ -159,7 +159,10 @@ function renderSchedule(category) {
                     return `
                       <td>
                         <div class="slot-cell ${statusClass(slot.status)}">
-                          <input class="row-input" data-field="slot-code" data-slot-key="${slotKey}" data-category="${category}" data-row-index="${rowIndex}" value="${escapeHtml(slot.code)}" placeholder="T-númer" />
+                          <div class="slot-code-wrap">
+                            <input class="row-input" data-field="slot-code" data-copy-mxf="true" data-slot-key="${slotKey}" data-category="${category}" data-row-index="${rowIndex}" value="${escapeHtml(slot.code)}" placeholder="T-númer" />
+                            <span class="mxf-tag">.mxf</span>
+                          </div>
                           <select class="slot-select" data-field="slot-status" data-slot-key="${slotKey}" data-category="${category}" data-row-index="${rowIndex}">
                             ${STATUS_OPTIONS.map((option) => `<option value="${escapeHtml(option.value)}" ${option.value === slot.status ? "selected" : ""}>${escapeHtml(option.label)}</option>`).join("")}
                           </select>
@@ -264,25 +267,36 @@ app.addEventListener("click", async (event) => {
     return;
   }
 
-  if (event.target.dataset.openFs20) {
-    const popup = window.open(FS20_FILE_URL, "_blank");
-    let openedByServer = false;
-    try {
-      const response = await fetchJson("/api/open-fs20", { method: "POST" });
-      openedByServer = !!response?.ok;
-    } catch (error) {
-      if (!popup) {
-        state.message = `Gat ekki opnað FS20 möppu. Opnaðu handvirkt: ${FS20_UNC_PATH}`;
-        state.messageType = "error";
+  if (event.target.dataset.copyMxf !== undefined) {
+    const input = event.target;
+    const code = input.value.trim();
+    if (code) {
+      try {
+        await navigator.clipboard.writeText(code + ".mxf");
+        state.message = `Afritað: ${code}.mxf`;
+        state.messageType = "info";
         await render();
+        setTimeout(() => {
+          state.message = "";
+          render();
+        }, 2000);
+      } catch {
+        // clipboard not available, silent fail
       }
     }
+    return;
+  }
 
-    if (!popup && !openedByServer) {
-      state.message = `Gat ekki opnað FS20 möppu. Opnaðu handvirkt: ${FS20_UNC_PATH}`;
-      state.messageType = "error";
-      await render();
+  if (event.target.dataset.openFs20) {
+    try {
+      await navigator.clipboard.writeText(FS20_UNC_PATH);
+      state.message = `FS20 slóð afrituð! Opnaðu Explorer (Win+E) og límdu (Ctrl+L): ${FS20_UNC_PATH}`;
+    } catch {
+      state.message = `Opnaðu Explorer (Win+E) og sláðu inn: ${FS20_UNC_PATH}`;
     }
+    state.messageType = "info";
+    await render();
+    setTimeout(() => { state.message = ""; render(); }, 6000);
     return;
   }
 

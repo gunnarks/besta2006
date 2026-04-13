@@ -116,7 +116,7 @@ app.put("/api/schedules/:category", async (req, res) => {
     }
     const normalized = {
       title: String(payload.title || req.params.category),
-      headers: Array.isArray(payload.headers) ? payload.headers : ["Dags.", "Leikur", "a", "b", "c", "d"],
+      headers: Array.isArray(payload.headers) ? payload.headers : ["Dags.", "Leikur", "a - Lengra Highlight", "b - Mörkin", "c - Viðtöl við þjálfara og leikmenn", "d - Umræða úr stúkunni"],
       rows: payload.rows.map((row, index) => normalizeRow(row, index + 1))
     };
     await writeSchedule(req.params.category, normalized);

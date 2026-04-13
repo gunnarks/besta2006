@@ -3,10 +3,10 @@
   "headers": [
     "Dags.",
     "Leikur",
-    "a",
-    "b",
-    "c",
-    "d"
+    "a - Lengra Highlight",
+    "b - Mörkin",
+    "c - Viðtöl við þjálfara og leikmenn",
+    "d - Umræða úr stúkunni"
   ],
   "rows": [
     {
@@ -16,15 +16,15 @@
       "slots": {
         "a": {
           "code": "T00404110-0001a",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "b": {
           "code": "T00404110-0001b",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "c": {
           "code": "T00404110-0001c",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "d": {
           "code": "T00404110-0001d",
@@ -39,15 +39,15 @@
       "slots": {
         "a": {
           "code": "T00404110-0002a",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "b": {
           "code": "T00404110-0002b",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "c": {
           "code": "T00404110-0002c",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "d": {
           "code": "T00404110-0002d",
@@ -62,15 +62,15 @@
       "slots": {
         "a": {
           "code": "T00404110-0003a",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "b": {
           "code": "T00404110-0003b",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "c": {
           "code": "T00404110-0003c",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "d": {
           "code": "T00404110-0003d",
@@ -85,15 +85,15 @@
       "slots": {
         "a": {
           "code": "T00404110-0004a",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "b": {
           "code": "T00404110-0004b",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "c": {
           "code": "T00404110-0004c",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "d": {
           "code": "T00404110-0004d",
@@ -108,15 +108,15 @@
       "slots": {
         "a": {
           "code": "T00404110-0005a",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "b": {
           "code": "T00404110-0005b",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "c": {
           "code": "T00404110-0005c",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "d": {
           "code": "T00404110-0005d",
@@ -131,15 +131,15 @@
       "slots": {
         "a": {
           "code": "T00404110-0006a",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "b": {
           "code": "T00404110-0006b",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "c": {
           "code": "T00404110-0006c",
-          "status": ""
+          "status": "KOMIÐ"
         },
         "d": {
           "code": "T00404110-0006d",
