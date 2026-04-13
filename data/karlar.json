@@ -1,0 +1,565 @@
+{
+  "title": "Karlar",
+  "headers": [
+    "Dags.",
+    "Leikur",
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "rows": [
+    {
+      "id": "1",
+      "date": "10.apr",
+      "match": "Víkingur R. - Breiðablik",
+      "slots": {
+        "a": {
+          "code": "T00404110-0001a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0001b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0001c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0001d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "2",
+      "date": "12.apr",
+      "match": "KR - Keflavík",
+      "slots": {
+        "a": {
+          "code": "T00404110-0002a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0002b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0002c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0002d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "3",
+      "date": "12.apr",
+      "match": "Valur - Þór",
+      "slots": {
+        "a": {
+          "code": "T00404110-0003a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0003b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0003c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0003d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "4",
+      "date": "12.apr",
+      "match": "ÍBV - FH",
+      "slots": {
+        "a": {
+          "code": "T00404110-0004a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0004b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0004c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0004d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "5",
+      "date": "12.apr",
+      "match": "KA - Stjarnan",
+      "slots": {
+        "a": {
+          "code": "T00404110-0005a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0005b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0005c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0005d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "6",
+      "date": "12.apr",
+      "match": "Fram - ÍA",
+      "slots": {
+        "a": {
+          "code": "T00404110-0006a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0006b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0006c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0006d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "7",
+      "date": "17.apr",
+      "match": "KR - Þór",
+      "slots": {
+        "a": {
+          "code": "T00404110-0007a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0007b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0007c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0007d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "8",
+      "date": "17.apr",
+      "match": "KA - Víkingur R.",
+      "slots": {
+        "a": {
+          "code": "T00404110-0008a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0008b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0008c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0008d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "9",
+      "date": "17.apr",
+      "match": "Breiðablik - ÍA",
+      "slots": {
+        "a": {
+          "code": "T00404110-0009a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0009b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0009c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0009d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "10",
+      "date": "17.apr",
+      "match": "Valur - ÍBV",
+      "slots": {
+        "a": {
+          "code": "T00404110-0010a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0010b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0010c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0010d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "11",
+      "date": "17.apr",
+      "match": "Fram - Keflavík",
+      "slots": {
+        "a": {
+          "code": "T00404110-0011a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0011b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0011c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0011d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "12",
+      "date": "17.apr",
+      "match": "Stjarnan - FH",
+      "slots": {
+        "a": {
+          "code": "T00404110-0012a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0012b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0012c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0012d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "13",
+      "date": "22.apr",
+      "match": "ÍBV - KR",
+      "slots": {
+        "a": {
+          "code": "T00404110-0013a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0013b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0013c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0013d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "14",
+      "date": "22.apr",
+      "match": "FH - Valur",
+      "slots": {
+        "a": {
+          "code": "T00404110-0014a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0014b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0014c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0014d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "15",
+      "date": "22.apr",
+      "match": "ÍA - KA",
+      "slots": {
+        "a": {
+          "code": "T00404110-0015a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0015b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0015c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0015d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "16",
+      "date": "22.apr",
+      "match": "Keflavík - Breiðablik",
+      "slots": {
+        "a": {
+          "code": "T00404110-0016a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0016b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0016c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0016d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "17",
+      "date": "23.apr",
+      "match": "Þór - Fram",
+      "slots": {
+        "a": {
+          "code": "T00404110-0017a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0017b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0017c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0017d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "18",
+      "date": "23.apr",
+      "match": "Víkingur R. - Stjarnan",
+      "slots": {
+        "a": {
+          "code": "T00404110-0018a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0018b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0018c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0018d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "19",
+      "date": "26.apr",
+      "match": "KR - FH",
+      "slots": {
+        "a": {
+          "code": "T00404110-0019a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0019b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0019c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0019d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "20",
+      "date": "26.apr",
+      "match": "KA - Keflavík",
+      "slots": {
+        "a": {
+          "code": "T00404110-0020a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0020b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0020c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0020d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "21",
+      "date": "27.apr",
+      "match": "Fram - ÍBV",
+      "slots": {
+        "a": {
+          "code": "T00404110-0021a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0021b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0021c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0021d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "22",
+      "date": "27.apr",
+      "match": "Breiðablik - Þór",
+      "slots": {
+        "a": {
+          "code": "T00404110-0022a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0022b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0022c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0022d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "23",
+      "date": "27.apr",
+      "match": "Víkingur R. - ÍA",
+      "slots": {
+        "a": {
+          "code": "T00404110-0023a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0023b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0023c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0023d",
+          "status": ""
+        }
+      }
+    },
+    {
+      "id": "24",
+      "date": "27.apr",
+      "match": "Stjarnan - Valur",
+      "slots": {
+        "a": {
+          "code": "T00404110-0024a",
+          "status": ""
+        },
+        "b": {
+          "code": "T00404110-0024b",
+          "status": ""
+        },
+        "c": {
+          "code": "T00404110-0024c",
+          "status": ""
+        },
+        "d": {
+          "code": "T00404110-0024d",
+          "status": ""
+        }
+      }
+    }
+  ]
+}

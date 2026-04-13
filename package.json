@@ -1,0 +1,14 @@
+{
+  "name": "besta-2026",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "import:data": "python tools/import_schedules.py"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

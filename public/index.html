@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="is">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Besta 2026</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .boot-shell {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .boot-card {
+        width: min(560px, 100%);
+        background: rgba(248, 252, 255, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.38);
+        border-radius: 24px;
+        box-shadow: 0 22px 60px rgba(24, 48, 96, 0.18);
+        padding: 28px;
+        text-align: center;
+        color: #14243f;
+      }
+
+      .boot-card h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 5vw, 3rem);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .boot-card p {
+        margin: 0;
+        color: #42607d;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <main class="boot-shell">
+        <section class="boot-card">
+          <h1>Besta 2026</h1>
+          <p>Loading Besta...</p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
