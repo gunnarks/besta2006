@@ -44,6 +44,18 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+function slotCodeDisplayValue(code) {
+  const normalized = slotCodeStorageValue(code);
+  if (!normalized) return "";
+  return `${normalized}.mxf`;
+}
+
+function slotCodeStorageValue(value) {
+  const base = String(value || "").trim().replace(/\.mxf$/i, "").trim();
+  if (!base) return "";
+  return base.toUpperCase();
+}
+
 async function fetchJson(url, options) {
   const response = await fetch(url, options);
   const data = await response.json();
@@ -69,6 +81,23 @@ function navButton(label, route, kind = "secondary") {
   return `<button class="nav-button ${kind}" data-route="${route}">${label}</button>`;
 }
 
+function fs20PathControl() {
+  return `
+    <div class="fs20-path-wrap" title="FS20 path">
+      <span class="fs20-path-label">FS20</span>
+      <input
+        class="fs20-path-input"
+        type="text"
+        value="${escapeHtml(FS20_UNC_PATH)}"
+        readonly
+        data-select-fs20="true"
+        aria-label="FS20 path"
+      />
+      <button class="fs20-copy-button" type="button" data-copy-fs20="true">Copy</button>
+    </div>
+  `;
+}
+
 function renderLanding() {
   const content = state.landing;
   return `
@@ -90,7 +119,7 @@ function renderLanding() {
           <div class="button-row">
             ${navButton("Karlar", "/karlar", "primary")}
             ${navButton("Konur", "/konur")}
-            <button class="nav-button secondary fs20-button" data-open-fs20="true">FS20</button>
+            ${fs20PathControl()}
           </div>
           <div class="section-grid">
             ${content.sections.map((section) => `
@@ -123,7 +152,7 @@ function renderSchedule(category) {
           <div class="button-row">
             ${navButton("Forsíða", "/")}
             ${navButton(category === "karlar" ? "Konur" : "Karlar", `/${other}`)}
-            <button class="nav-button secondary fs20-button" data-open-fs20="true">FS20</button>
+            ${fs20PathControl()}
           </div>
           <h1>${escapeHtml(schedule.title)}</h1>
           <div class="status-note">Smelltu í T-númer reit og veldu stöðu. Notaðu Sækja breytingar til að lesa nýja leiki úr Excel án þess að tapa vistuðum stöðum.</div>
@@ -160,8 +189,7 @@ function renderSchedule(category) {
                       <td>
                         <div class="slot-cell ${statusClass(slot.status)}">
                           <div class="slot-code-wrap">
-                            <input class="row-input" data-field="slot-code" data-copy-mxf="true" data-slot-key="${slotKey}" data-category="${category}" data-row-index="${rowIndex}" value="${escapeHtml(slot.code)}" placeholder="T-númer" />
-                            <span class="mxf-tag">.mxf</span>
+                            <input class="row-input slot-code-input" data-field="slot-code" data-copy-mxf="true" data-slot-key="${slotKey}" data-category="${category}" data-row-index="${rowIndex}" value="${escapeHtml(slotCodeDisplayValue(slot.code))}" placeholder="T00000000-0000.mxf" />
                           </div>
                           <select class="slot-select" data-field="slot-status" data-slot-key="${slotKey}" data-category="${category}" data-row-index="${rowIndex}">
                             ${STATUS_OPTIONS.map((option) => `<option value="${escapeHtml(option.value)}" ${option.value === slot.status ? "selected" : ""}>${escapeHtml(option.label)}</option>`).join("")}
@@ -217,7 +245,7 @@ function updateInput(target) {
   const field = target.dataset.field;
   if (field === "date") row.date = target.value;
   if (field === "match") row.match = target.value;
-  if (field === "slot-code") row.slots[target.dataset.slotKey].code = target.value;
+  if (field === "slot-code") row.slots[target.dataset.slotKey].code = slotCodeStorageValue(target.value);
   if (field === "slot-status") row.slots[target.dataset.slotKey].status = target.value;
 
   markDirty(category);
@@ -269,7 +297,7 @@ app.addEventListener("click", async (event) => {
 
   if (event.target.dataset.copyMxf !== undefined) {
     const input = event.target;
-    const code = input.value.trim();
+    const code = slotCodeStorageValue(input.value);
     if (code) {
       try {
         await navigator.clipboard.writeText(code + ".mxf");
@@ -287,10 +315,16 @@ app.addEventListener("click", async (event) => {
     return;
   }
 
-  if (event.target.dataset.openFs20) {
+  if (event.target.dataset.selectFs20 !== undefined) {
+    event.target.focus();
+    event.target.select();
+    return;
+  }
+
+  if (event.target.dataset.copyFs20 !== undefined) {
     try {
       await navigator.clipboard.writeText(FS20_UNC_PATH);
-      state.message = `FS20 slóð afrituð! Opnaðu Explorer (Win+E) og límdu (Ctrl+L): ${FS20_UNC_PATH}`;
+      state.message = `FS20 slóð afrituð: ${FS20_UNC_PATH}`;
     } catch {
       state.message = `Opnaðu Explorer (Win+E) og sláðu inn: ${FS20_UNC_PATH}`;
     }
