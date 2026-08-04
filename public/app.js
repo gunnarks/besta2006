@@ -57,12 +57,48 @@ function slotCodeStorageValue(value) {
 }
 
 async function fetchJson(url, options) {
-  const response = await fetch(url, options);
-  const data = await response.json();
-  if (!response.ok) {
-    throw new Error(data.error || "Request failed");
+  const timeoutMs = 20000;
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
+  const targetUrl = new URL(url, window.location.origin).toString();
+
+  try {
+    const response = await fetch(url, {
+      ...(options || {}),
+      signal: controller.signal,
+    });
+
+    const contentType = response.headers.get("content-type") || "";
+    const isJson = contentType.toLowerCase().includes("application/json");
+    let data;
+
+    if (isJson) {
+      data = await response.json();
+    } else {
+      const text = await response.text();
+      data = { error: text || `HTTP ${response.status}` };
+    }
+
+    if (!response.ok) {
+      throw new Error(data.error || `Request failed (HTTP ${response.status})`);
+    }
+
+    return data;
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      throw new Error(`Request timed out after ${Math.round(timeoutMs / 1000)}s while contacting ${targetUrl}.`);
+    }
+
+    if (error instanceof TypeError && String(error.message || "").toLowerCase().includes("fetch")) {
+      throw new Error(
+        `Failed to reach Besta API at ${targetUrl}. Check that the Besta server is running and that you opened the page from the same host/port.`
+      );
+    }
+
+    throw error;
+  } finally {
+    window.clearTimeout(timeoutId);
   }
-  return data;
 }
 
 async function ensureLanding() {
